@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { SPICES } from "./data/catalog";
+import { PRODUCTS } from "./data/catalog";
 import Header from "./components/Header";
 import HeroSlideshow from "./components/HeroSlideshow";
 import CatalogSection from "./components/CatalogSection";
@@ -10,7 +10,7 @@ import { QuickViewDialog, MobileDrawer } from "./components/Dialogs";
 export default function App() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedVariants, setSelectedVariants] = useState(() =>
-    Object.fromEntries(SPICES.map((s) => [s.id, { weightIdx: 0, viewIdx: 0 }]))
+    Object.fromEntries(PRODUCTS.map((p) => [p.id, { weightIdx: 0, viewIdx: 0 }]))
   );
   const [quickViewId, setQuickViewId] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -46,6 +46,8 @@ export default function App() {
         />
         <ShowcaseSections
           onOpenQuickView={(id) => setQuickViewId(id)}
+          selectedVariants={selectedVariants}
+          onSelectVariant={handleSelectVariant}
         />
       </main>
 

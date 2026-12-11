@@ -35,11 +35,13 @@ export default function Header({
           </button>
 
           <a href="#home" className="brand-logo" aria-label="THE VIRASHAT Home">
-            <span className="brand-star" aria-hidden="true">✦</span>
-            <span className="brand-wordmark">
-              <span className="brand-prefix">THE</span>
-              <span className="brand-title">VIRASHAT</span>
-            </span>
+            <img
+              src="/assets/images/virashat-logo.jpg"
+              alt="THE VIRASHAT — Pure Spices • Rich Heritage"
+              className="brand-logo-img"
+              width="92"
+              height="92"
+            />
           </a>
         </div>
 

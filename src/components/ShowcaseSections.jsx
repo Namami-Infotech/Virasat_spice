@@ -1,6 +1,10 @@
 import { BRAND, SWEETS } from "../data/catalog";
 
-export default function ShowcaseSections({ onOpenQuickView }) {
+export default function ShowcaseSections({
+  onOpenQuickView,
+  selectedVariants,
+  onSelectVariant
+}) {
   return (
     <>
       {/* 3. Special Sweets Product Section (Same 3D Rounded Card Design as Spices) */}
@@ -12,42 +16,72 @@ export default function ShowcaseSections({ onOpenQuickView }) {
           </div>
 
           <div className="waffy-products-grid waffy-products-grid--sweets">
-            {SWEETS.map((sweet) => (
-              <article key={sweet.id} className="products">
-                <div className="product-container">
-                  <span className="badge--sale">{sweet.badge}</span>
-                  <button
-                    type="button"
-                    className="product-img-frame"
-                    onClick={() => onOpenQuickView(sweet.id)}
-                    aria-label={`View details for ${sweet.name}`}
-                  >
-                    <span className="product-img-inner">
-                      <img
-                        src={sweet.image}
-                        alt={sweet.name}
-                        className="img-front"
-                        width="600"
-                        height="600"
-                      />
-                    </span>
-                  </button>
-                </div>
+            {SWEETS.map((sweet) => {
+              const variants = sweet.variants || [];
+              const sel = selectedVariants?.[sweet.id] || { weightIdx: 0, viewIdx: 0 };
+              const activeVariant = variants[sel.weightIdx] || variants[0];
+              const frontImg = activeVariant ? activeVariant.front : sweet.image;
+              const backImg = activeVariant ? activeVariant.back : null;
+              const isFlipped = sel.viewIdx === 1 && Boolean(backImg);
 
-                <div className="product-detail">
-                  <button
-                    type="button"
-                    className="grid-link__title"
-                    style={{ background: "none", border: 0, padding: 0 }}
-                    onClick={() => onOpenQuickView(sweet.id)}
-                  >
-                    {sweet.name}
-                  </button>
-                  <p className="product-subtitle-orange">{sweet.hindi}</p>
-                  <p className="waffy-product-desc">{sweet.description}</p>
-                </div>
-              </article>
-            ))}
+              const handleImageClick = () => {
+                if (backImg) {
+                  onSelectVariant(sweet.id, sel.weightIdx, isFlipped ? 0 : 1);
+                } else {
+                  onOpenQuickView(sweet.id);
+                }
+              };
+
+              return (
+                <article key={sweet.id} className={`products ${isFlipped ? "is-flipped" : ""}`}>
+                  <div className="product-container">
+                    <span className="badge--sale">{sweet.badge}</span>
+                    <button
+                      type="button"
+                      className={`product-img-frame ${backImg ? "has-back-img" : ""}`}
+                      onClick={handleImageClick}
+                      aria-label={
+                        backImg
+                          ? `Toggle front and back view for ${sweet.fullTitle}`
+                          : `View details for ${sweet.name}`
+                      }
+                    >
+                      <span className="product-img-inner">
+                        <img
+                          src={frontImg}
+                          alt={`${sweet.name} front`}
+                          className="img-front"
+                          width="600"
+                          height="600"
+                        />
+                        {backImg && (
+                          <img
+                            src={backImg}
+                            alt={`${sweet.name} back`}
+                            className="img-back"
+                            width="600"
+                            height="600"
+                          />
+                        )}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="product-detail">
+                    <button
+                      type="button"
+                      className="grid-link__title"
+                      style={{ background: "none", border: 0, padding: 0 }}
+                      onClick={() => onOpenQuickView(sweet.id)}
+                    >
+                      {sweet.name}
+                    </button>
+                    <p className="product-subtitle-orange">{sweet.hindi}</p>
+                    <p className="waffy-product-desc">{sweet.description}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -97,6 +131,17 @@ export default function ShowcaseSections({ onOpenQuickView }) {
               </div>
               <h3 className="contact-info-title">Our Address</h3>
               <p className="contact-info-value">{BRAND.address}</p>
+              <span className="contact-card-accent" aria-hidden="true" />
+            </article>
+
+            <article className="contact-info-card">
+              <div className="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M12 3 2 8v13h6v-6h8v6h6V8L12 3zm0 2.3 8 4V19h-2v-6H6v6H4V9.3l8-4z" />
+                </svg>
+              </div>
+              <h3 className="contact-info-title">Warehouse Address</h3>
+              <p className="contact-info-value">{BRAND.warehouseAddress}</p>
               <span className="contact-card-accent" aria-hidden="true" />
             </article>
 

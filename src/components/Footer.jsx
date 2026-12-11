@@ -6,17 +6,19 @@ export default function Footer({ onSelectCategory }) {
       <div className="container footer-columns">
         <div className="footer-col footer-about">
           <a href="#home" className="brand-logo footer-logo" aria-label="THE VIRASHAT Home">
-            <span className="brand-star" aria-hidden="true">✦</span>
-            <span className="brand-wordmark">
-              <span className="brand-prefix">THE</span>
-              <span className="brand-title">VIRASHAT</span>
-            </span>
+            <img
+              src="/assets/images/virashat-logo.jpg"
+              alt="THE VIRASHAT — Pure Spices • Rich Heritage"
+              className="brand-logo-img brand-logo-img--footer"
+              width="160"
+              height="160"
+            />
           </a>
           <p className="footer-text">
             Pure Spices • Rich Heritage. THE VIRASHAT brings pure Indian spices and traditional khoa-based
             Special Chamcham sweets together for everyday cooking and festive celebrations.
           </p>
-          <a href="#about-us" className="dt-sc-btn dt-sc-btn-sm">Read More</a>
+          {/* <a href="#about-us" className="dt-sc-btn dt-sc-btn-sm">Read More</a> */}
         </div>
 
         <div className="footer-col">
@@ -56,7 +58,8 @@ export default function Footer({ onSelectCategory }) {
           <h3>Contact us</h3>
           <ul>
             <li><strong>{BRAND.founder}</strong> ({BRAND.role})</li>
-            <li>{BRAND.address}</li>
+            <li><strong>Address:</strong> {BRAND.address}</li>
+            <li><strong>Warehouse:</strong> {BRAND.warehouseAddress}</li>
             <li><a href={`tel:+91${BRAND.phone}`}>+91 {BRAND.phone}</a></li>
             <li><a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></li>
           </ul>

@@ -14,6 +14,8 @@ export const BRAND = {
   whatsapp: "919027463045",
   email: "thevirashat@gmail.com",
   address: "H.No. 24, Dhand Gonda, Aligarh - 202123, Uttar Pradesh",
+  warehouseAddress:
+    "House No. 2, KH No. 337 A, 3rd Floor, Aali Vihar, Sarita Vihar, South Delhi 110076, AALI, KALKAJI, South East, Delhi, 110076",
   copyright: "© 2026 THE VIRASHAT • Pure Spices • Rich Heritage"
 };
 
@@ -28,6 +30,10 @@ export const HERO_SLIDES = [
     ctaHref: "#spices"
   }
 ];
+
+const STANDARD_WEIGHTS = ["50g", "100g", "200g"];
+const makeWeightVariants = (front, back) =>
+  STANDARD_WEIGHTS.map((weight) => (back ? { weight, front, back } : { weight, front }));
 
 /* 16 Pure Spices for Best Products (using uploaded folder pack images) */
 export const SPICES = [
@@ -44,6 +50,11 @@ export const SPICES = [
     description:
       "Bring natural golden color and traditional flavor to your everyday cooking with THE VIRASHAT Turmeric Powder. Perfect for curries, dals, vegetables and a variety of Indian dishes.",
     variants: [
+      {
+        weight: "50g",
+        front: "/assets/Haldi/Haldi 1st 100gm.png",
+        back: "/assets/Haldi/Haldi 2nd 100gm.png"
+      },
       {
         weight: "100g",
         front: "/assets/Haldi/Haldi 1st 100gm.png",
@@ -138,6 +149,11 @@ export const SPICES = [
         weight: "100g",
         front: "/assets/Zera/Zeera 1st 100gm.png",
         back: "/assets/Zera/Zeera 2nd 100gm.png"
+      },
+      {
+        weight: "200g",
+        front: "/assets/Zera/Zeera 1st 100gm.png",
+        back: "/assets/Zera/Zeera 2nd 100gm.png"
       }
     ]
   },
@@ -163,6 +179,11 @@ export const SPICES = [
         weight: "100g",
         front: "/assets/Zera/Zeera 1st 100gm.png",
         back: "/assets/Zera/Zeera 2nd 100gm.png"
+      },
+      {
+        weight: "200g",
+        front: "/assets/Zera/Zeera 1st 100gm.png",
+        back: "/assets/Zera/Zeera 2nd 100gm.png"
       }
     ]
   },
@@ -178,13 +199,10 @@ export const SPICES = [
     image: "/assets/Kali mirch/Kali mirch PD 1st 50gm.png",
     description:
       "Add a sharp, warm and distinctive peppery taste to your meals. Ideal for soups, vegetables, sauces, salads and everyday seasoning.",
-    variants: [
-      {
-        weight: "50g",
-        front: "/assets/Kali mirch/Kali mirch PD 1st 50gm.png",
-        back: "/assets/Kali mirch/Kali mirch PD 2nd 50gm.png"
-      }
-    ]
+    variants: makeWeightVariants(
+      "/assets/Kali mirch/Kali mirch PD 1st 50gm.png",
+      "/assets/Kali mirch/Kali mirch PD 2nd 50gm.png"
+    )
   },
   {
     id: "whole-black-pepper",
@@ -197,7 +215,8 @@ export const SPICES = [
     badge: "Whole",
     image: "/assets/images/black-pepper.jpg",
     description:
-      "Bring rich aroma and bold flavor to your kitchen with whole black peppercorns. Suitable for grinding, seasoning and traditional spice blends."
+      "Bring rich aroma and bold flavor to your kitchen with whole black peppercorns. Suitable for grinding, seasoning and traditional spice blends.",
+    variants: makeWeightVariants("/assets/images/black-pepper.jpg")
   },
   {
     id: "garam-masala",
@@ -210,7 +229,8 @@ export const SPICES = [
     badge: "Blend",
     image: "/assets/images/garam-masala.jpg",
     description:
-      "Give your dishes a deliciously rich and aromatic finish with THE VIRASHAT Garam Masala. Perfect for curries, vegetables, paneer dishes and traditional Indian recipes."
+      "Give your dishes a deliciously rich and aromatic finish with THE VIRASHAT Garam Masala. Perfect for curries, vegetables, paneer dishes and traditional Indian recipes.",
+    variants: makeWeightVariants("/assets/images/garam-masala.jpg")
   },
   {
     id: "paneer-masala",
@@ -223,7 +243,8 @@ export const SPICES = [
     badge: "Blend",
     image: "/assets/images/paneer-masala.jpg",
     description:
-      "Make your paneer dishes more flavorful with THE VIRASHAT Paneer Masala. A convenient spice blend for preparing delicious paneer curries and restaurant-style meals at home."
+      "Make your paneer dishes more flavorful with THE VIRASHAT Paneer Masala. A convenient spice blend for preparing delicious paneer curries and restaurant-style meals at home.",
+    variants: makeWeightVariants("/assets/images/paneer-masala.jpg")
   },
   {
     id: "black-salt",
@@ -236,7 +257,8 @@ export const SPICES = [
     badge: "Pure",
     image: "/assets/images/salts.jpg",
     description:
-      "Add a distinctive tangy and savory taste to your favorite foods with THE VIRASHAT Black Salt. Great for chaats, raita, salads, fruits and refreshing drinks."
+      "Add a distinctive tangy and savory taste to your favorite foods with THE VIRASHAT Black Salt. Great for chaats, raita, salads, fruits and refreshing drinks.",
+    variants: makeWeightVariants("/assets/images/salts.jpg")
   },
   {
     id: "rock-salt",
@@ -249,7 +271,8 @@ export const SPICES = [
     badge: "Pure",
     image: "/assets/images/salts.jpg",
     description:
-      "A traditional choice for everyday seasoning and special recipes. THE VIRASHAT Rock Salt is suitable for a variety of dishes and fasting preparations."
+      "A traditional choice for everyday seasoning and special recipes. THE VIRASHAT Rock Salt is suitable for a variety of dishes and fasting preparations.",
+    variants: makeWeightVariants("/assets/images/salts.jpg")
   },
   {
     id: "green-cardamom",
@@ -262,7 +285,8 @@ export const SPICES = [
     badge: "Pure",
     image: "/assets/images/cardamom.jpg",
     description:
-      "Enjoy the sweet, refreshing aroma of green cardamom. Perfect for tea, desserts, sweets and traditional Indian recipes."
+      "Enjoy the sweet, refreshing aroma of green cardamom. Perfect for tea, desserts, sweets and traditional Indian recipes.",
+    variants: makeWeightVariants("/assets/images/cardamom.jpg")
   },
   {
     id: "asafoetida",
@@ -275,7 +299,8 @@ export const SPICES = [
     badge: "Pure",
     image: "/assets/images/hing.jpg",
     description:
-      "Add a distinctive aroma and savory flavor to your cooking with THE VIRASHAT Asafoetida. A traditional ingredient for dals, curries and vegetable dishes."
+      "Add a distinctive aroma and savory flavor to your cooking with THE VIRASHAT Asafoetida. A traditional ingredient for dals, curries and vegetable dishes.",
+    variants: makeWeightVariants("/assets/images/hing.jpg")
   },
   {
     id: "mustard-seeds",
@@ -288,7 +313,8 @@ export const SPICES = [
     badge: "Whole",
     image: "/assets/images/seeds.jpg",
     description:
-      "Bring a traditional touch to your cooking with THE VIRASHAT Mustard Seeds. Ideal for tempering, pickles, chutneys and a variety of Indian recipes."
+      "Bring a traditional touch to your cooking with THE VIRASHAT Mustard Seeds. Ideal for tempering, pickles, chutneys and a variety of Indian recipes.",
+    variants: makeWeightVariants("/assets/images/seeds.jpg")
   },
   {
     id: "fenugreek-seeds",
@@ -301,7 +327,8 @@ export const SPICES = [
     badge: "Whole",
     image: "/assets/images/seeds.jpg",
     description:
-      "Add a distinctive earthy and slightly bitter flavor to your recipes. Perfect for pickles, spice blends, curries and traditional Indian cooking."
+      "Add a distinctive earthy and slightly bitter flavor to your recipes. Perfect for pickles, spice blends, curries and traditional Indian cooking.",
+    variants: makeWeightVariants("/assets/images/seeds.jpg")
   },
   {
     id: "carom-seeds",
@@ -314,7 +341,8 @@ export const SPICES = [
     badge: "Whole",
     image: "/assets/images/seeds.jpg",
     description:
-      "Give your food a bold, aromatic taste with THE VIRASHAT Carom Seeds. Commonly used in parathas, snacks, pakoras and traditional recipes."
+      "Give your food a bold, aromatic taste with THE VIRASHAT Carom Seeds. Commonly used in parathas, snacks, pakoras and traditional recipes.",
+    variants: makeWeightVariants("/assets/images/seeds.jpg")
   }
 ];
 
@@ -328,7 +356,7 @@ export const SWEETS = [
     category: "sweets",
     categoryLabel: "Special Sweets",
     badge: "Sweet",
-    image: "/assets/images/chamcham.jpg",
+    image: "/assets/images/special-chamcham.jpg",
     description:
       "Experience the delightful taste of traditional Indian sweets with THE VIRASHAT Special Chamcham. Made with a rich, traditional khoa-based preparation, this sweet treat is perfect for festivals, celebrations and special family moments. Enjoy a touch of sweetness in every bite."
   },
@@ -341,9 +369,16 @@ export const SWEETS = [
     category: "sweets",
     categoryLabel: "Special Sweets",
     badge: "2 Pcs",
-    image: "/assets/images/sweet.png",
+    image: "/assets/images/chamcham-2pcs-front.jpg",
     description:
-      "A perfect little treat for yourself or someone special. THE VIRASHAT 2 Pieces Chamcham Pack brings traditional sweetness in a convenient pack, ideal for personal enjoyment and small celebrations."
+      "A perfect little treat for yourself or someone special. THE VIRASHAT 2 Pieces Chamcham Pack brings traditional sweetness in a convenient pack, ideal for personal enjoyment and small celebrations.",
+    variants: [
+      {
+        weight: "2 Pcs",
+        front: "/assets/images/chamcham-2pcs-front.jpg",
+        back: "/assets/images/chamcham-2pcs-back.jpg"
+      }
+    ]
   },
   {
     id: "chamcham-4-pieces",
@@ -354,9 +389,16 @@ export const SWEETS = [
     category: "sweets",
     categoryLabel: "Special Sweets",
     badge: "4 Pcs",
-    image: "/assets/images/chamcham.jpg",
+    image: "/assets/images/chamcham-4pcs-front.jpg",
     description:
-      "Share happiness with THE VIRASHAT 4 Pieces Chamcham Pack. A delightful choice for family gatherings, festive occasions and gifting to your loved ones."
+      "Share happiness with THE VIRASHAT 4 Pieces Chamcham Pack. A delightful choice for family gatherings, festive occasions and gifting to your loved ones.",
+    variants: [
+      {
+        weight: "4 Pcs",
+        front: "/assets/images/chamcham-4pcs-front.jpg",
+        back: "/assets/images/chamcham-4pcs-back.jpg"
+      }
+    ]
   }
 ];
 
@@ -369,7 +411,7 @@ export const STORY_POSTS = [
     author: "THE VIRASHAT – Special Sweets",
     date: "Traditional Taste • Sweet Memories",
     tag: "Special Chamcham",
-    image: "/assets/images/chamcham.jpg",
+    image: "/assets/images/special-chamcham.jpg",
     body: "At THE VIRASHAT, we bring together the charm of traditional Indian sweets and the joy of sharing special moments. Made with a rich, traditional khoa-based preparation, every 2 Pieces and 4 Pieces Chamcham pack is made to make your celebrations a little sweeter.",
     ctaLabel: "Explore Special Sweets",
     ctaHref: "#sweets"

@@ -383,6 +383,40 @@ ul {
   color: var(--gold);
 }
 
+.brand-logo-img {
+  display: block;
+  block-size: 92px;
+  inline-size: 92px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1.5px solid rgba(244, 179, 35, 0.55);
+  background: #000000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.brand-logo-img--drawer {
+  block-size: 78px;
+  inline-size: 78px;
+}
+
+.brand-logo-img--footer {
+  block-size: 160px;
+  inline-size: 160px;
+  border-radius: 16px;
+}
+
+@media (max-width: 640px) {
+  .brand-logo-img {
+    block-size: 74px;
+    inline-size: 74px;
+  }
+
+  .brand-logo-img--footer {
+    block-size: 136px;
+    inline-size: 136px;
+  }
+}
+
 .brand-star {
   font-size: 1.45rem;
   line-height: 1;
@@ -512,7 +546,7 @@ ul {
   align-items: center;
   justify-content: center;
   min-block-size: clamp(640px, 95svh, 900px);
-  padding-top: 7.5rem;
+  padding-top: 8.5rem;
   padding-bottom: 4rem;
 }
 
@@ -2296,7 +2330,7 @@ dialog::backdrop {
 
 .contact-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 320px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
   gap: 1.5rem;
 }
@@ -2367,7 +2401,7 @@ dialog::backdrop {
   background: rgba(244, 179, 35, 0.6);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .contact-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

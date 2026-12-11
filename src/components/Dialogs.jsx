@@ -305,11 +305,13 @@ export function MobileDrawer({ open, onClose, onSelectCategory }) {
         <nav className="drawer-sheet" ref={sheetRef} aria-label="Mobile Navigation">
           <div className="drawer-sheet-header">
             <span className="brand-logo">
-              <span className="brand-star" aria-hidden="true">✦</span>
-              <span className="brand-wordmark">
-                <span className="brand-prefix">THE</span>
-                <span className="brand-title">VIRASHAT</span>
-              </span>
+              <img
+                src="/assets/images/virashat-logo.jpg"
+                alt="THE VIRASHAT — Pure Spices • Rich Heritage"
+                className="brand-logo-img brand-logo-img--drawer"
+                width="78"
+                height="78"
+              />
             </span>
             <button
               type="button"
